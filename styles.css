@@ -200,3 +200,15 @@ p + p { margin-top: 0.9rem; }
 .lg-free { background: #e5efe9; border: 1px solid #c9ddd1; }
 .lg-booked { background: var(--clay); }
 @media (max-width: 700px) { .calendar { grid-template-columns: 1fr; } }
+
+/* Keep the menu on one line at medium widths; switch to the hamburger menu earlier */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1150px) { .nav-links { gap: 1rem; } .nav-links a { font-size: .88rem; } }
+@media (max-width: 980px) {
+  .nav-toggle { display: block; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--green-dark); padding: .5rem 0 1rem; display: none; }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links a { display: block; padding: .8rem; font-size: .95rem; }
+  .nav-cta { display: inline-block !important; margin-top: .4rem; }
+}
