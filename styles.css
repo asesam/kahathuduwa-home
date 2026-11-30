@@ -60,7 +60,7 @@ p + p { margin-top: 0.9rem; }
   /* Replace the gradient with your best exterior photo: url("images/hero.jpg") center/cover */
   background:
     linear-gradient(180deg, rgba(15,30,25,.25) 0%, rgba(15,30,25,.75) 100%),
-    url("images/hero.jpg") center/cover,
+    url("images/hero.jpg") center 40%/cover,
     linear-gradient(135deg, #3d6f60 0%, #1f3f36 60%, #16302a 100%);
 }
 .hero-content { width: min(1120px, 92%); margin: 0 auto; }
