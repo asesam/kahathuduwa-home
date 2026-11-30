@@ -99,10 +99,11 @@
           <figure class="g-item" data-caption="Front entrance"><img src="images/exterior-front.jpg" alt="Front entrance" loading="lazy"><figcaption>Front entrance</figcaption></figure>
           <figure class="g-item" data-caption="Garage and upper balcony"><img src="images/exterior-garage.jpg" alt="Garage and upper balcony" loading="lazy"><figcaption>Garage and upper balcony</figcaption></figure>
           <figure class="g-item g-wide" data-caption="Private lawn and garden"><img src="images/garden.jpg" alt="Private lawn and garden" loading="lazy"><figcaption>Private lawn and garden</figcaption></figure>
+          <figure class="g-item" data-caption="Garden and house lit up at night"><img src="images/garden-night.jpg" alt="Garden and house lit up at night" loading="lazy" style="object-position: center 35%"><figcaption>Garden and house lit up at night</figcaption></figure>
+          <figure class="g-item g-wide" data-caption="Living room and balcony"><img src="images/living-room.jpg" alt="Living room and balcony" loading="lazy"><figcaption>Living room and balcony</figcaption></figure>
           <figure class="g-item" data-caption="Dining area with garden view"><img src="images/dining-garden-view.jpg" alt="Dining area with garden view" loading="lazy"><figcaption>Dining area with garden view</figcaption></figure>
           <figure class="g-item" data-caption="Open-plan living and dining"><img src="images/living-dining.jpg" alt="Open-plan living and dining" loading="lazy"><figcaption>Open-plan living and dining</figcaption></figure>
-          <figure class="g-item g-wide" data-caption="Living room and balcony"><img src="images/living-room.jpg" alt="Living room and balcony" loading="lazy"><figcaption>Living room and balcony</figcaption></figure>
-          <figure class="g-item g-wide" data-caption="Fitted kitchen"><img src="images/kitchen.jpg" alt="Fitted kitchen" loading="lazy"><figcaption>Fitted kitchen</figcaption></figure>
+          <figure class="g-item" data-caption="Fitted kitchen"><img src="images/kitchen.jpg" alt="Fitted kitchen" loading="lazy"><figcaption>Fitted kitchen</figcaption></figure>
           <figure class="g-item" data-caption="Kitchen with oven and gas hob"><img src="images/kitchen-2.jpg" alt="Kitchen with oven and gas hob" loading="lazy"><figcaption>Kitchen with oven and gas hob</figcaption></figure>
           <figure class="g-item" data-caption="Bedroom"><img src="images/bedroom-1.jpg" alt="Bedroom" loading="lazy"><figcaption>Bedroom</figcaption></figure>
           <figure class="g-item" data-caption="Second bedroom"><img src="images/bedroom-2.jpg" alt="Second bedroom" loading="lazy"><figcaption>Second bedroom</figcaption></figure>
@@ -217,13 +218,34 @@
       <div class="container contact">
         <p class="eyebrow">Enquire</p>
         <h2>Interested in renting the house?</h2>
-        <p class="section-intro">Get in touch to arrange a viewing or ask about availability.</p>
-        <!-- PLACEHOLDER: put your real number and email in each link -->
-        <div class="contact-buttons">
-          <a class="btn btn-whatsapp" href="https://wa.me/94XXXXXXXXX" target="_blank" rel="noopener">WhatsApp us</a>
-          <a class="btn btn-light" href="tel:+94XXXXXXXXX">Call +94 XX XXX XXXX</a>
-          <a class="btn btn-light" href="mailto:you@example.com">Email us</a>
-        </div>
+        <p class="section-intro">Send us a message to arrange a viewing or ask about availability. We'll get back to you by email.</p>
+        <!-- Enquiry form: sent by email via FormSubmit (formsubmit.co). After activation,
+             replace the email address in the action URL with the random ID FormSubmit provides. -->
+        <form class="enquiry-form" action="https://formsubmit.co/asela6@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New enquiry: Kahathuduwa Home website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://asesam.github.io/kahathuduwa-home/thanks.html">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-row">
+            <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+            <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          </div>
+          <div class="form-row">
+            <label>Phone / WhatsApp<input type="tel" name="phone" autocomplete="tel"></label>
+            <label>Preferred move-in date<input type="date" name="move_in"></label>
+          </div>
+          <label>Lease length
+            <select name="lease_length">
+              <option value="">Select…</option>
+              <option>Less than 6 months</option>
+              <option>6 months</option>
+              <option>12 months</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="4" placeholder="Tell us a little about yourself, how many people will live in the house, and when you'd like to view it."></textarea></label>
+          <button type="submit" class="btn btn-primary">Send enquiry</button>
+        </form>
       </div>
     </section>
 

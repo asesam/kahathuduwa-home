@@ -170,3 +170,13 @@ p + p { margin-top: 0.9rem; }
   .hero-content > :not(.btn) { max-width: 560px; }
   .nav { background: rgba(31, 63, 54, 0.96); }
 }
+
+/* Enquiry form */
+.enquiry-form { text-align: left; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 1.6rem; display: grid; gap: 1rem; }
+.enquiry-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.enquiry-form label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 500; color: rgba(255,255,255,0.9); }
+.enquiry-form input, .enquiry-form select, .enquiry-form textarea { font: inherit; color: var(--ink); background: var(--white); border: 1px solid transparent; border-radius: 8px; padding: .7rem .8rem; width: 100%; }
+.enquiry-form input:focus, .enquiry-form select:focus, .enquiry-form textarea:focus { outline: 2px solid var(--clay); }
+.enquiry-form button { border: 0; cursor: pointer; justify-self: start; font: inherit; font-weight: 600; }
+.enquiry-form .hp { position: absolute; left: -9999px; }
+@media (max-width: 600px) { .enquiry-form .form-row { grid-template-columns: 1fr; } }
