@@ -25,6 +25,7 @@
         <li><a href="#resort">Resort</a></li>
         <li><a href="#rules">Lease terms</a></li>
         <li><a href="#location">Location</a></li>
+        <li><a href="#availability">Availability</a></li>
         <li><a href="#contact" class="nav-cta">Enquire</a></li>
       </ul>
     </nav>
@@ -213,6 +214,24 @@
       </div>
     </section>
 
+    <!-- AVAILABILITY -->
+    <section id="availability" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">Availability</p>
+        <h2>When is the house free?</h2>
+        <p class="section-intro" id="next-available">Dates shown in colour are already rented.</p>
+        <div class="cal-nav">
+          <button type="button" class="cal-btn" id="cal-prev" aria-label="Previous months">&#8249;</button>
+          <button type="button" class="cal-btn" id="cal-next" aria-label="Next months">&#8250;</button>
+        </div>
+        <div class="calendar" id="calendar" aria-live="polite"></div>
+        <div class="cal-legend">
+          <span><i class="lg lg-free"></i> Available</span>
+          <span><i class="lg lg-booked"></i> Rented</span>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section id="contact" class="section section-dark">
       <div class="container contact">
@@ -266,6 +285,7 @@
     <button class="lb-next" aria-label="Next photo">&#8250;</button>
   </div>
 
+  <script src="bookings.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -180,3 +180,23 @@ p + p { margin-top: 0.9rem; }
 .enquiry-form button { border: 0; cursor: pointer; justify-self: start; font: inherit; font-weight: 600; }
 .enquiry-form .hp { position: absolute; left: -9999px; }
 @media (max-width: 600px) { .enquiry-form .form-row { grid-template-columns: 1fr; } }
+
+/* Availability calendar */
+.cal-nav { display: flex; justify-content: flex-end; gap: .5rem; margin-bottom: .8rem; }
+.cal-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--green-dark); }
+.cal-btn:disabled { opacity: .35; cursor: default; }
+.calendar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.cal-month { background: var(--white); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); }
+.cal-month h3 { font-family: var(--serif); font-size: 1.1rem; margin-bottom: .8rem; text-align: center; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: .9rem; }
+.cal-dow { color: var(--muted); font-size: .75rem; font-weight: 600; padding-bottom: .2rem; }
+.cal-day { padding: .45rem 0; border-radius: 6px; }
+.cal-day.free { background: #e5efe9; color: var(--green-dark); }
+.cal-day.booked { background: var(--clay); color: var(--white); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.6); }
+.cal-day.past { opacity: .35; }
+.cal-day.today { outline: 2px solid var(--green-dark); outline-offset: -2px; font-weight: 700; }
+.cal-legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: .9rem; color: var(--muted); }
+.cal-legend .lg { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: .3rem; }
+.lg-free { background: #e5efe9; border: 1px solid #c9ddd1; }
+.lg-booked { background: var(--clay); }
+@media (max-width: 700px) { .calendar { grid-template-columns: 1fr; } }

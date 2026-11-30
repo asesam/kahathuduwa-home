@@ -50,3 +50,54 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") show(current - 1);
   if (e.key === "ArrowRight") show(current + 1);
 });
+
+// ---------- Availability calendar (bookings come from bookings.js) ----------
+(function () {
+  const el = document.getElementById("calendar");
+  if (!el || typeof BOOKINGS === "undefined") return;
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const ranges = BOOKINGS.map((b) => [parse(b.from), parse(b.to)]);
+  const isBooked = (d) => ranges.some(([a, b]) => d >= a && d <= b);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const monthsShown = () => (window.innerWidth < 700 ? 1 : 3);
+  let start = new Date(today.getFullYear(), today.getMonth(), 1);
+  const fmt = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  function render() {
+    el.innerHTML = "";
+    for (let i = 0; i < monthsShown(); i++) {
+      const m = new Date(start.getFullYear(), start.getMonth() + i, 1);
+      const box = document.createElement("div");
+      box.className = "cal-month";
+      let html = `<h3>${m.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</h3><div class="cal-grid">`;
+      ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].forEach((d) => (html += `<span class="cal-dow">${d}</span>`));
+      const offset = (m.getDay() + 6) % 7;
+      for (let k = 0; k < offset; k++) html += "<span></span>";
+      const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      for (let d = 1; d <= days; d++) {
+        const date = new Date(m.getFullYear(), m.getMonth(), d);
+        const cls = ["cal-day", isBooked(date) ? "booked" : "free", date < today ? "past" : "", +date === +today ? "today" : ""].join(" ");
+        html += `<span class="${cls}" title="${fmt(date)}${isBooked(date) ? " (rented)" : ""}">${d}</span>`;
+      }
+      box.innerHTML = html + "</div>";
+      el.appendChild(box);
+    }
+    document.getElementById("cal-prev").disabled = start <= new Date(today.getFullYear(), today.getMonth(), 1);
+  }
+
+  // "Next available" message
+  const note = document.getElementById("next-available");
+  let d = new Date(today);
+  for (let i = 0; i < 730 && isBooked(d); i++) d.setDate(d.getDate() + 1);
+  const current = ranges.find(([a, b]) => today >= a && today <= b);
+  const upcoming = ranges.filter(([a]) => a > today).sort((x, y) => x[0] - y[0])[0];
+  if (current) note.textContent = `The house is currently rented. It is next available from ${fmt(d)}.`;
+  else if (upcoming) note.textContent = `Available now. Already rented from ${fmt(upcoming[0])} to ${fmt(upcoming[1])}, and available again from ${fmt(new Date(upcoming[1].getFullYear(), upcoming[1].getMonth(), upcoming[1].getDate() + 1))}.`;
+  else note.textContent = "Available now.";
+
+  document.getElementById("cal-prev").addEventListener("click", () => { start = new Date(start.getFullYear(), start.getMonth() - monthsShown(), 1); const min = new Date(today.getFullYear(), today.getMonth(), 1); if (start < min) start = min; render(); });
+  document.getElementById("cal-next").addEventListener("click", () => { start = new Date(start.getFullYear(), start.getMonth() + monthsShown(), 1); render(); });
+  let lastN = monthsShown();
+  window.addEventListener("resize", () => { if (monthsShown() !== lastN) { lastN = monthsShown(); render(); } });
+  render();
+})();
