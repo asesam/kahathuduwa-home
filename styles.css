@@ -60,7 +60,7 @@ p + p { margin-top: 0.9rem; }
   /* Replace the gradient with your best exterior photo: url("images/hero.jpg") center/cover */
   background:
     linear-gradient(180deg, rgba(15,30,25,.25) 0%, rgba(15,30,25,.75) 100%),
-    url("images/hero.jpg") center 40%/cover,
+    url("images/hero.jpg") center 45%/cover,
     linear-gradient(135deg, #3d6f60 0%, #1f3f36 60%, #16302a 100%);
 }
 .hero-content { width: min(1120px, 92%); margin: 0 auto; }
@@ -159,3 +159,14 @@ p + p { margin-top: 0.9rem; }
 .resort-link a { color: var(--green); font-weight: 600; }
 /* Rules on white background */
 #rules .times div { background: var(--sand); }
+
+/* Wide screens: show the portrait front-view photo in full on the right */
+@media (min-width: 1000px) {
+  .hero {
+    background:
+      url("images/hero.jpg") right center / auto 100% no-repeat,
+      #1f3f36;
+  }
+  .hero-content > :not(.btn) { max-width: 560px; }
+  .nav { background: rgba(31, 63, 54, 0.96); }
+}
