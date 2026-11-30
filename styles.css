@@ -161,7 +161,7 @@ p + p { margin-top: 0.9rem; }
 #rules .times div { background: var(--sand); }
 
 /* Wide screens: show the portrait front-view photo in full on the right */
-@media (min-width: 1000px) {
+@media (min-width: 1000px) and (min-aspect-ratio: 4/3) {
   .hero {
     background:
       url("images/hero.jpg") right center / auto 100% no-repeat,
